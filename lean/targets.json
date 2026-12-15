@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-163520-F46A-RegularPolygonReachabilityByVertexCentroidMoves",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "505cdc944ffc89beadf6382abdb9305c2e6f66d30d73ab613f36eb583a6112f6",
+      "source": {
+        "revision": "06332ffa53a91e01935d918f952d6082a5b03927",
+        "path": "README.md",
+        "sha256": "a8e30410369dd90fb34a5ab8e0f9605971b0e9deb3d63f9428f1be523c3a82cd",
+        "authors": [
+          "Steve Gray"
+        ],
+        "locator": "Problem 60, Statement and Status/Conjectures",
+        "prior_credit": "Steve Gray posed the question in 2003. Joseph O’Rourke and Gray edited the entry in 2005. Yongjie Guan gives a written solution for both rules at coincidence in Corollary 2 of the third version of his paper."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every labelled configuration of at least three planar points, finitely many vertex-centroid moves can make it a regular polygon exactly when the points are noncollinear if a vertex at the centroid must stay put during its move. If that vertex can depart in any direction, every configuration can be made regular.",
+          "title": "Making a polygon regular by moving one vertex at a time",
+          "value": "The formal statement distinguishes two possible readings of a move at the centroid. It captures the exact obstruction to regularization for one reading and the absence of that obstruction for the other."
+        },
+        "zh": {
+          "statement": "对任意至少三个带标号的平面点，若选中的顶点与重心重合时该步只能留在原处，则能经有限次顶点重心移动得到正多边形，当且仅当这些点不全共线。若重合时可沿任意方向离开，则每组点都能变成正多边形。",
+          "title": "逐个移动顶点将多边形变为正多边形",
+          "value": "命题区分了顶点恰在重心时的两种移动规则，明确了哪种规则会使共线成为正多边形化的障碍。"
+        }
+      }
+    }
+  }
 }
