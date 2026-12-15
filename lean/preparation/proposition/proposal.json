@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Given an arbitrary polygon",
+      "id": "vertices",
+      "lean_fragment": "abbrev ToppPolygon (n : ℕ) := Fin n → ℝ × ℝ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$1/n$-th of the sum of the vertex coordinates",
+      "id": "centroid",
+      "lean_fragment": "noncomputable def toppVertexCentroid {n : ℕ} (P : ToppPolygon n) : ℝ × ℝ :=\n  ((∑ i, (P i).1) / (n : ℝ), (∑ i, (P i).2) / (n : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a vertex $v$ along the line $vm$",
+      "id": "line",
+      "lean_fragment": "def toppCentroidMove {n : ℕ} (permissive : Bool) (P Q : ToppPolygon n) : Prop :=\n  ∃ i : Fin n, (∀ j, j ≠ i → Q j = P j) ∧\n    ((∃ t : ℝ, Q i = P i + t • (toppVertexCentroid P - P i)) ∨\n      (permissive = true ∧ P i = toppVertexCentroid P))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Vertices may move only one at a time",
+      "id": "one",
+      "lean_fragment": "∃ i : Fin n, (∀ j, j ≠ i → Q j = P j) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a finite sequence of",
+      "id": "finite",
+      "lean_fragment": "def toppRegularizable {n : ℕ} (permissive : Bool) (P : ToppPolygon n) : Prop :=\n  ∃ (m : ℕ) (F : ℕ → ToppPolygon n), F 0 = P ∧ toppRegularPolygon (F m) ∧\n    ∀ k < m, toppCentroidMove permissive (F k) (F (k + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "to a regular polygon",
+      "id": "regular",
+      "lean_fragment": "def toppRegularPolygon {n : ℕ} (P : ToppPolygon n) : Prop :=\n  ∃ a b r θ s : ℝ, 0 < r ∧ (s = 1 ∨ s = -1) ∧\n    ∀ i : Fin n, P i =\n      (a + r * Real.cos (θ + s * 2 * Real.pi * (i.val : ℝ) / (n : ℝ)),\n       b + r * Real.sin (θ + s * 2 * Real.pi * (i.val : ℝ) / (n : ℝ)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "an arbitrary polygon",
+      "id": "degeneracy",
+      "lean_fragment": "def toppNoncollinear {n : ℕ} (P : ToppPolygon n) : Prop :=\n  ∃ i j k : Fin n,\n    ((P j).1 - (P i).1) * ((P k).2 - (P i).2) ≠\n    ((P j).2 - (P i).2) * ((P k).1 - (P i).1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "transform it by a finite sequence of\n``vertex-centroid'' moves to a regular polygon",
+      "id": "goal",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 3 ≤ n → ∀ P : ToppPolygon n,\n    (toppRegularizable false P ↔ toppNoncollinear P) ∧ toppRegularizable true P",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-06332ffa53a91e01935d918f952d6082a5b03927",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement distinguishes two possible readings of a move at the centroid. It captures the exact obstruction to regularization for one reading and the absence of that obstruction for the other.",
+      "credit": "Steve Gray posed the question in 2003. Joseph O’Rourke and Gray edited the entry in 2005. Yongjie Guan gives a written solution for both rules at coincidence in Corollary 2 of the third version of his paper.",
+      "motivation": "Moving one vertex changes the centroid for every subsequent move. The question is whether this limited control still allows an exact regular polygon after finitely many steps.",
+      "statement": "For every labelled configuration of at least three planar points, finitely many vertex-centroid moves can make it a regular polygon exactly when the points are noncollinear if a vertex at the centroid must stay put during its move. If that vertex can depart in any direction, every configuration can be made regular.",
+      "title": "Making a polygon regular by moving one vertex at a time"
+    },
+    "zh": {
+      "contribution": "命题区分了顶点恰在重心时的两种移动规则，明确了哪种规则会使共线成为正多边形化的障碍。",
+      "credit": "Steve Gray 于 2003 年提出该问题。Joseph O’Rourke 和 Gray 于 2005 年修订条目。Yongjie Guan 在论文第三版的推论 2 中给出了两种重合规则下的书面解答。",
+      "motivation": "每移动一个顶点都会改变下一步用到的重心。仅凭这种受限的操作，能否在有限步后准确得到正多边形？",
+      "statement": "对任意至少三个带标号的平面点，若选中的顶点与重心重合时该步只能留在原处，则能经有限次顶点重心移动得到正多边形，当且仅当这些点不全共线。若重合时可沿任意方向离开，则每组点都能变成正多边形。",
+      "title": "逐个移动顶点将多边形变为正多边形"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-163520-F46A-RegularPolygonReachabilityByVertexCentroidMoves",
+  "review_scope": {
+    "boundary_cases": "The zero-step path is valid for a regular polygon. Identity steps can always be removed. All points on one line, even all coincident, stay collinear under the immobile rule. Under the permissive rule a coincident vertex may depart freely. A positive radius and either sign for the angle step exclude collapsed targets and include both cyclic orientations.",
+    "correspondence": {
+      "conclusion": "A finite chain leads to a regular target under the immobile rule exactly for noncollinear inputs. A second chain exists for every input under the permissive rule. These are precisely the two reachability conclusions of Guan’s Corollary 2.",
+      "correspondence": "For the fixed mean c of the other vertices and initial vertex p, the full mean m is c plus one nth of p minus c. The endpoint p plus t times the difference m minus p has coefficient 1 minus t times the fraction (n minus one) over n on the vector from c to p. This ranges over all real coefficients in Guan’s equation (1). Every nontrivial endpoint is reached along a straight segment. No intermediate constraint is needed.",
+      "definitions": "A determinant detects a noncollinear triple. The target coordinates lie on a circle with successive angle increments equal to one full turn divided by the number of labels, in either orientation. Thus the order is cyclic and no point is skipped or repeated.",
+      "hypotheses": "Only the active vertex can change. If it equals the centroid, the line formula allows only identity. The second disjunct permits any endpoint exactly in the permissive case at coincidence. Otherwise the real parameter covers the entire line, including crossings of the centroid.",
+      "reviewer": "site-review-eHX4kEwW8fNetCWbFwwosTmCSuHyBB4PEUj8Zcx_8Sk",
+      "scope": "This is the unrestricted labelled formulation explicitly adopted for TOPP 60 in Corollary 2. The simpler special case of initially simple polygons is included. Requiring simplicity throughout, one-sided controls, area-centroid motion, prescribed scaling or rotation and higher dimensions are separate variants.",
+      "source_statement": "TOPP asks for finite regularization using the current arithmetic centroid. Guan immediately before Corollary 2 specifies how to read arbitrary polygon and regular polygon for this question."
+    },
+    "dependencies": "Finite sums and real trigonometric functions from Mathlib. Guan, Section 1, fixes both conventions. Section 5 uses Theorem 8 for noncollinear inputs and supplies the necessity and degenerate cases. None of these conclusions appears as a premise.",
+    "domains": "An integer number of vertices at least three, with each label assigned a pair of real coordinates. Join successive labels cyclically. No injectivity, simplicity or prescribed orientation is imposed on the configuration.",
+    "nonvacuity": "Three noncollinear vertices such as the origin and the two coordinate unit vectors require a genuine change to reach a regular triangle. Three copies of the origin distinguish the two conventions.",
+    "preparer": "site-publication-06332ffa53a91e01935d918f952d6082a5b03927",
+    "reviewer": "site-review-eHX4kEwW8fNetCWbFwwosTmCSuHyBB4PEUj8Zcx_8Sk",
+    "source_sha256": "a8e30410369dd90fb34a5ab8e0f9605971b0e9deb3d63f9428f1be523c3a82cd",
+    "target_digest": "505cdc944ffc89beadf6382abdb9305c2e6f66d30d73ab613f36eb583a6112f6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Steve Gray"
+    ],
+    "locator": "Problem 60, Statement and Status/Conjectures",
+    "path": "README.md",
+    "prior_credit": "Steve Gray posed the question in 2003. Joseph O’Rourke and Gray edited the entry in 2005. Yongjie Guan gives a written solution for both rules at coincidence in Corollary 2 of the third version of his paper.",
+    "revision": "06332ffa53a91e01935d918f952d6082a5b03927",
+    "sha256": "a8e30410369dd90fb34a5ab8e0f9605971b0e9deb3d63f9428f1be523c3a82cd"
+  },
+  "source_digest": "a8e30410369dd90fb34a5ab8e0f9605971b0e9deb3d63f9428f1be523c3a82cd",
+  "sources": {
+    "README.md": {
+      "sha256": "a8e30410369dd90fb34a5ab8e0f9605971b0e9deb3d63f9428f1be523c3a82cd"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Basic.Real.Basic\nimport Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic\n\nabbrev ToppPolygon (n : ℕ) := Fin n → ℝ × ℝ\n\nnoncomputable def toppVertexCentroid {n : ℕ} (P : ToppPolygon n) : ℝ × ℝ :=\n  ((∑ i, (P i).1) / (n : ℝ), (∑ i, (P i).2) / (n : ℝ))\n\ndef toppCentroidMove {n : ℕ} (permissive : Bool) (P Q : ToppPolygon n) : Prop :=\n  ∃ i : Fin n, (∀ j, j ≠ i → Q j = P j) ∧\n    ((∃ t : ℝ, Q i = P i + t • (toppVertexCentroid P - P i)) ∨\n      (permissive = true ∧ P i = toppVertexCentroid P))\n\ndef toppNoncollinear {n : ℕ} (P : ToppPolygon n) : Prop :=\n  ∃ i j k : Fin n,\n    ((P j).1 - (P i).1) * ((P k).2 - (P i).2) ≠\n    ((P j).2 - (P i).2) * ((P k).1 - (P i).1)\n\ndef toppRegularPolygon {n : ℕ} (P : ToppPolygon n) : Prop :=\n  ∃ a b r θ s : ℝ, 0 < r ∧ (s = 1 ∨ s = -1) ∧\n    ∀ i : Fin n, P i =\n      (a + r * Real.cos (θ + s * 2 * Real.pi * (i.val : ℝ) / (n : ℝ)),\n       b + r * Real.sin (θ + s * 2 * Real.pi * (i.val : ℝ) / (n : ℝ)))\n\ndef toppRegularizable {n : ℕ} (permissive : Bool) (P : ToppPolygon n) : Prop :=\n  ∃ (m : ℕ) (F : ℕ → ToppPolygon n), F 0 = P ∧ toppRegularPolygon (F m) ∧\n    ∀ k < m, toppCentroidMove permissive (F k) (F (k + 1))\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 3 ≤ n → ∀ P : ToppPolygon n,\n    (toppRegularizable false P ↔ toppNoncollinear P) ∧ toppRegularizable true P\n",
+    "state": "preparing",
+    "target_digest": "505cdc944ffc89beadf6382abdb9305c2e6f66d30d73ab613f36eb583a6112f6"
+  },
+  "target_id": "proposition"
+}

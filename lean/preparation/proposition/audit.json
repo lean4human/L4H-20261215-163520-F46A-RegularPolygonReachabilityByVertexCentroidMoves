@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The target asks for at least three labels.",
+      "clause": "vertices",
+      "conclusion": "The labels carry the cyclic order of the polygon.",
+      "definitions": "A polygon is a function from labels to pairs of reals.",
+      "dependencies": "Uses finite index types and pairs of reals.",
+      "hypotheses": "No condition on crossings or repeated points is made.",
+      "nonvacuity": "All simple polygons are included as special cases.",
+      "quantifiers": "Every list of points in the plane is allowed.",
+      "scope_and_credit": "The word arbitrary in the entry is read in full generality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For zero points the value is irrelevant and never used.",
+      "clause": "centroid",
+      "conclusion": "This is the mean of the vertex coordinates from the entry.",
+      "definitions": "Each coordinate is the sum over all vertices divided by their number.",
+      "dependencies": "Uses finite sums and division of real numbers.",
+      "hypotheses": "The number of vertices is at least three in the target.",
+      "nonvacuity": "For a triangle it is the common point of the medians.",
+      "quantifiers": "Defined for every list of points, with no condition.",
+      "scope_and_credit": "The entry defines the centroid by the same fraction of the sum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At coincidence the first clause keeps the vertex in place.",
+      "clause": "line",
+      "conclusion": "The second clause is the free departure at coincidence.",
+      "definitions": "The vertex goes to a point of the line through it and the mean.",
+      "dependencies": "Uses scalar multiples of pairs of real numbers.",
+      "hypotheses": "The parameter may be any real number, as the line is full.",
+      "nonvacuity": "The parameter one moves the vertex onto the mean.",
+      "quantifiers": "One index is chosen, and one real parameter for the move.",
+      "scope_and_credit": "The entry describes a translation along this line.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A step that changes nothing is allowed as well.",
+      "clause": "one",
+      "conclusion": "Exactly one vertex can change in a step.",
+      "definitions": "All points with another index stay the same.",
+      "dependencies": "Uses equality of points and nothing else.",
+      "hypotheses": "No condition links the indices of successive steps.",
+      "nonvacuity": "Any index may be used as often as needed.",
+      "quantifiers": "One index is chosen for each single step.",
+      "scope_and_credit": "The entry allows any order and any number of moves.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero steps are allowed if the input is regular.",
+      "clause": "finite",
+      "conclusion": "The polygon after the last step is regular.",
+      "definitions": "Each step of the sequence is a move in the given reading.",
+      "dependencies": "Uses the order of natural numbers for the steps.",
+      "hypotheses": "The sequence starts with the given polygon.",
+      "nonvacuity": "The sequence beyond the last step is free.",
+      "quantifiers": "A number of steps and a sequence of polygons are found.",
+      "scope_and_credit": "This is the finite sequence of moves of the entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Star polygons are excluded, since the step is one full turn divided by the number.",
+      "clause": "regular",
+      "conclusion": "Both orientations are allowed by the sign.",
+      "definitions": "Vertices lie on a circle at equal angular steps.",
+      "dependencies": "Uses the cosine and sine functions and the number pi.",
+      "hypotheses": "The radius is positive, so the points are distinct.",
+      "nonvacuity": "For three labels this is an equilateral triangle.",
+      "quantifiers": "A center, a radius, an angle and a direction are found.",
+      "scope_and_credit": "This is the usual meaning of a regular polygon.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated labels give equality and so cannot serve.",
+      "clause": "degeneracy",
+      "conclusion": "It expresses that the points do not lie on one line.",
+      "definitions": "The inequality says that a cross product is not zero.",
+      "dependencies": "Uses products of real coordinates only.",
+      "hypotheses": "No simplicity of the polygon is required.",
+      "nonvacuity": "The corners of any proper triangle satisfy it.",
+      "quantifiers": "Three labels are found for which the condition holds.",
+      "scope_and_credit": "It separates proper inputs from the degenerate ones.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Collinear inputs are the only exceptions in the strict reading.",
+      "clause": "goal",
+      "conclusion": "An equivalence for one reading and existence for the other.",
+      "definitions": "Reachability is defined for each of the two readings.",
+      "dependencies": "The cited proof uses control theory for the hard part.",
+      "hypotheses": "No hypothesis restricts the given configuration.",
+      "nonvacuity": "Both sides of the equivalence occur for suitable inputs.",
+      "quantifiers": "Universal over all numbers from three on and all lists.",
+      "scope_and_credit": "Gray posed the question and Guan solved it, as credited.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a55f08587f87adc5dafb0869808b44dbf93ca61fa547ee9d97c756f2c7b8347c",
+  "repository": "lean4human/L4H-20261215-163520-F46A-RegularPolygonReachabilityByVertexCentroidMoves",
+  "reviewer_operation": "site-review-eHX4kEwW8fNetCWbFwwosTmCSuHyBB4PEUj8Zcx_8Sk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The entry asks to transform an arbitrary polygon into a regular one by finitely many moves of single vertices along the line to the centroid. The target states for each list of at least three points when this is possible, for both readings of a move that starts at the centroid.",
+  "source_digest": "a8e30410369dd90fb34a5ab8e0f9605971b0e9deb3d63f9428f1be523c3a82cd",
+  "target_id": "proposition"
+}
