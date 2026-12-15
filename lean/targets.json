@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "505cdc944ffc89beadf6382abdb9305c2e6f66d30d73ab613f36eb583a6112f6",
-      "source": {
-        "revision": "06332ffa53a91e01935d918f952d6082a5b03927",
-        "path": "README.md",
-        "sha256": "a8e30410369dd90fb34a5ab8e0f9605971b0e9deb3d63f9428f1be523c3a82cd",
-        "authors": [
-          "Steve Gray"
-        ],
-        "locator": "Problem 60, Statement and Status/Conjectures",
-        "prior_credit": "Steve Gray posed the question in 2003. Joseph O’Rourke and Gray edited the entry in 2005. Yongjie Guan gives a written solution for both rules at coincidence in Corollary 2 of the third version of his paper."
-      },
       "reading": {
         "en": {
           "statement": "For every labelled configuration of at least three planar points, finitely many vertex-centroid moves can make it a regular polygon exactly when the points are noncollinear if a vertex at the centroid must stay put during its move. If that vertex can depart in any direction, every configuration can be made regular.",
@@ -35,7 +23,43 @@
           "title": "逐个移动顶点将多边形变为正多边形",
           "value": "命题区分了顶点恰在重心时的两种移动规则，明确了哪种规则会使共线成为正多边形化的障碍。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The zero-step path is valid for a regular polygon. Identity steps can always be removed. All points on one line, even all coincident, stay collinear under the immobile rule. Under the permissive rule a coincident vertex may depart freely. A positive radius and either sign for the angle step exclude collapsed targets and include both cyclic orientations.",
+        "correspondence": {
+          "conclusion": "A finite chain leads to a regular target under the immobile rule exactly for noncollinear inputs. A second chain exists for every input under the permissive rule. These are precisely the two reachability conclusions of Guan’s Corollary 2.",
+          "correspondence": "For the fixed mean c of the other vertices and initial vertex p, the full mean m is c plus one nth of p minus c. The endpoint p plus t times the difference m minus p has coefficient 1 minus t times the fraction (n minus one) over n on the vector from c to p. This ranges over all real coefficients in Guan’s equation (1). Every nontrivial endpoint is reached along a straight segment. No intermediate constraint is needed.",
+          "definitions": "A determinant detects a noncollinear triple. The target coordinates lie on a circle with successive angle increments equal to one full turn divided by the number of labels, in either orientation. Thus the order is cyclic and no point is skipped or repeated.",
+          "hypotheses": "Only the active vertex can change. If it equals the centroid, the line formula allows only identity. The second disjunct permits any endpoint exactly in the permissive case at coincidence. Otherwise the real parameter covers the entire line, including crossings of the centroid.",
+          "reviewer": "site-review-eHX4kEwW8fNetCWbFwwosTmCSuHyBB4PEUj8Zcx_8Sk",
+          "scope": "This is the unrestricted labelled formulation explicitly adopted for TOPP 60 in Corollary 2. The simpler special case of initially simple polygons is included. Requiring simplicity throughout, one-sided controls, area-centroid motion, prescribed scaling or rotation and higher dimensions are separate variants.",
+          "source_statement": "TOPP asks for finite regularization using the current arithmetic centroid. Guan immediately before Corollary 2 specifies how to read arbitrary polygon and regular polygon for this question."
+        },
+        "dependencies": "Finite sums and real trigonometric functions from Mathlib. Guan, Section 1, fixes both conventions. Section 5 uses Theorem 8 for noncollinear inputs and supplies the necessity and degenerate cases. None of these conclusions appears as a premise.",
+        "domains": "An integer number of vertices at least three, with each label assigned a pair of real coordinates. Join successive labels cyclically. No injectivity, simplicity or prescribed orientation is imposed on the configuration.",
+        "evidence": {
+          "audit_sha256": "e1fefeda31bdf11b4d60164ed4806f40840cde21630678670fd656343ea3ef28",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a55f08587f87adc5dafb0869808b44dbf93ca61fa547ee9d97c756f2c7b8347c"
+        },
+        "nonvacuity": "Three noncollinear vertices such as the origin and the two coordinate unit vectors require a genuine change to reach a regular triangle. Three copies of the origin distinguish the two conventions.",
+        "preparer": "site-publication-06332ffa53a91e01935d918f952d6082a5b03927",
+        "reviewer": "site-review-eHX4kEwW8fNetCWbFwwosTmCSuHyBB4PEUj8Zcx_8Sk",
+        "source_sha256": "a8e30410369dd90fb34a5ab8e0f9605971b0e9deb3d63f9428f1be523c3a82cd",
+        "target_digest": "505cdc944ffc89beadf6382abdb9305c2e6f66d30d73ab613f36eb583a6112f6"
+      },
+      "source": {
+        "authors": [
+          "Steve Gray"
+        ],
+        "locator": "Problem 60, Statement and Status/Conjectures",
+        "path": "README.md",
+        "prior_credit": "Steve Gray posed the question in 2003. Joseph O’Rourke and Gray edited the entry in 2005. Yongjie Guan gives a written solution for both rules at coincidence in Corollary 2 of the third version of his paper.",
+        "revision": "06332ffa53a91e01935d918f952d6082a5b03927",
+        "sha256": "a8e30410369dd90fb34a5ab8e0f9605971b0e9deb3d63f9428f1be523c3a82cd"
+      },
+      "state": "ready",
+      "target_digest": "505cdc944ffc89beadf6382abdb9305c2e6f66d30d73ab613f36eb583a6112f6"
     }
   }
 }
